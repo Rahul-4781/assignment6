@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Code-Crafted</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@700&family=Open+Sans&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #1e646d;
+      color: #fff;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #111;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #00f7ff;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      position: relative;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #00f7ff;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      box-shadow: 5px 5px 10px rgba(37, 37, 37, 0.2);
+
+      height: 50vh;
+      background: url('banner.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      color: #00f7ff;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #00f7ff;
+      width: 0;
+      animation: typing 3s steps(25, end) forwards, blink 0.7s step-end infinite;
+    }
+
+
+    @keyframes typing {
+  from { width: 0 }
+  to { width: 25ch }
+}
+
+
+    .cta {
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: #00f7ff;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      position: relative;
+      border-radius: 4px;
+      animation: pulse 2s infinite;
+    }
+
+    .cta:active::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      top: 0;
+      left: 0;
+      animation: ripple 0.4s ease-out;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        border-color: transparent;
+      }
+
+      50% {
+        border-color: #00f7ff;
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    
+
+    @keyframes ripple {
+      from {
+        transform: scale(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    
+
+
+    section {
+      padding: 80px 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #222;
+      overflow: hidden;
+      border-radius: 10px;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+      transform: translateY(-5px);
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-text {
+      position: absolute;
+      bottom: -100%;
+      background: rgba(0, 0, 0, 0.7);
+      width: 100%;
+      padding: 15px;
+      transition: bottom 0.3s ease;
+    }
+
+    .card:hover .card-text {
+      bottom: 0;
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .service {
+      width: 200px;
+      margin: 20px;
+    }
+
+    .icon {
+      width: 100px;
+      height: 100px;
+      background: #00f7ff;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      transition: transform 1s ease, background 0.5s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #000;
+    }
+
+    .icon:hover {
+      transform: rotate(360deg);
+      background: #ff00c8;
+    }
+
+    .testimonials {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .testimonials.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testimonial {
+      background: #222;
+      padding: 20px;
+      border-left: 5px solid #00f7ff;
+      margin: 10px 0;
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      background: #222;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 5px;
+    }
+
+    .submit-btn {
+      background: #00f7ff;
+      color: #000;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+    }
+
+    .submit-btn:hover {
+      box-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+    }
+
+    .shake {
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+
+      75% {
+        transform: translateX(-5px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #000;
+    }
+
+    .social-icons i {
+      margin: 0 10px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      display: inline-block;
+    }
+
+    .social-icons i:hover {
+      animation: bounce 0.5s;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">CodeCrafted</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="Portfolio.html">Portfolio</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Pixels. Code. Magic</h1>
+    <h2>Clean Design, Powerful Results</h2>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="portfolio">
+      <div class="card">
+        <img src="buis.jpg" alt="Project 1">
+        <div class="card-text">Business Website</div>
+      </div>
+      <div class="card">
+        <img src="ecomm.png" alt="Project 2">
+        <div class="card-text">E-commerce</div>
+      </div>
+      <div class="card">
+        <img src="prot.png" alt="Project 3">
+        <div class="card-text">Portfolio</div>
+      </div>
+      <div class="card">
+        <img src="res.jpg" alt="Project 4">
+        <div class="card-text">Restaurant</div>
+      </div>
+      <div class="card">
+        <img src="res.jpg" alt="Project 5">
+        <div class="card-text">Login & Registration Form</div>
+      </div>
+      <div class="card">
+        <img src="lan.png" alt="Project 6">
+        <div class="card-text">Landing Page</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <div class="services">
+      <div class="service">
+        <div class="icon"><i class="fas fa-code"></i></div>
+        <p>Web Development</p>
+      </div>
+      <div class="service">
+        <div class="icon"><i class="fas fa-paint-brush"></i></div>
+        <p>UI/UX Design</p>
+      </div>
+      <div class="service">
+        <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+        <p>Responsive Design</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonials" id="testimonials-box">
+      <div class="testimonial">
+        <p>"An absolute pleasure to work with — highly recommended!"</p>
+      </div>
+      <div class="testimonial">
+        <p>"Professional, timely, and incredibly talented!"</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact">
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="email" id="email" placeholder="Your Email">
+        <textarea id="message" placeholder="Your Message" rows="5"></textarea>
+        <button type="button" class="submit-btn" onclick="submitForm()">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-linkedin-in"></i>
+    </div>
+    <p style="margin-top: 10px;">&copy; 2025 CodeCrafted. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const btn = document.querySelector('.submit-btn');
+
+      if (!name || !email || !message) {
+        btn.classList.add('shake');
+        setTimeout(() => {
+          btn.classList.remove('shake');
+        }, 300);
+      } else {
+        alert('Message sent!');
+        document.getElementById('contactForm').reset();
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const testimonials = document.getElementById('testimonials-box');
+      const position = testimonials.getBoundingClientRect().top;
+      const screenHeight = window.innerHeight;
+      if (position < screenHeight - 100) {
+        testimonials.classList.add('show');
+      }
+    });
+  </script>
+
+</body>
+
+</html>
